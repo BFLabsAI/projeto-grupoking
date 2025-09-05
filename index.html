@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escopo Premium do Projeto de IA - Automação Comercial</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Exo+2:wght@700;800&display=swap');
+
+        :root {
+            --navy-blue: #0A192F;
+            --neon-blue: #64FFDA;
+            --light-blue: #A8B2D1;
+            --slate: #8892b0;
+            --white: #E6F1FF;
+            --bg-light: #F8F9FA;
+            --border-light: #dee2e6;
+            --dark-card: #112240;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-light);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* --- Header com Partículas --- */
+        .header {
+            position: relative;
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--neon-blue);
+            overflow: hidden;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 2.5em;
+            font-weight: 800;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.7);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: var(--light-blue);
+            margin-top: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.5s;
+        }
+        
+        .main-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            padding: 20px;
+        }
+        
+        .project-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: var(--white);
+            padding: 20px;
+            margin: -50px auto 0 auto;
+            position: relative;
+            z-index: 10;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-light);
+            max-width: 95%;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-item strong {
+            display: block;
+            color: var(--navy-blue);
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 2em;
+            color: var(--navy-blue);
+            margin-top: 60px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h2 .section-icon {
+            stroke: var(--navy-blue);
+            transition: transform 0.3s ease;
+        }
+        
+        h2:hover .section-icon {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-dark {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(10, 25, 47, 0.5);
+            background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .section-dark h2, .section-dark h3, .section-dark .card-title {
+            color: var(--white);
+        }
+        
+        .section-dark h2 .section-icon {
+            stroke: var(--neon-blue);
+        }
+        
+        .section-dark .card {
+            background-color: var(--dark-card);
+            border: 1px solid var(--neon-blue);
+            color: var(--light-blue);
+        }
+        
+        .section-dark .card-title {
+            color: var(--neon-blue);
+        }
+
+        h3 {
+            font-size: 1.4em;
+            color: var(--navy-blue);
+            margin-bottom: 20px;
+        }
+
+        ul { list-style-type: none; padding: 0; }
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2364FFDA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>') no-repeat left 5px;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        
+        strong { color: var(--navy-blue); }
+        .section-dark strong { color: var(--neon-blue); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--neon-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(100, 255, 218, 0.4);
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: var(--navy-blue);
+            font-size: 1.2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* --- Timeline --- */
+        .timeline { position: relative; padding: 20px 0; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px; top: 0; bottom: 0; width: 4px;
+            background: linear-gradient(to bottom, var(--neon-blue), var(--navy-blue));
+            border-radius: 2px;
+        }
+        .timeline-item { position: relative; padding-left: 50px; margin-bottom: 40px; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 3px; top: 5px; width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--dark-card);
+            border: 4px solid var(--neon-blue);
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        .timeline-item:hover::before { transform: scale(1.2); }
+        .timeline-content {
+            background-color: var(--dark-card);
+            padding: 25px; border-radius: 8px; border: 1px solid #233554;
+        }
+        .timeline-title { font-weight: bold; color: var(--neon-blue); font-size: 1.2em; }
+        .timeline-duration { display: block; font-size: 0.9em; color: var(--light-blue); margin-bottom: 10px; }
+        
+        /* --- Tabela --- */
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #233554; }
+        th { background-color: var(--dark-card); color: var(--neon-blue); font-family: 'Exo 2', sans-serif; }
+        tr:last-child td { border-bottom: none; }
+        
+        /* --- Métricas --- */
+        .counter { font-size: 2.2em; font-weight: 700; color: var(--neon-blue); display: block; margin-bottom: 5px; }
+        .metric-card { text-align: center; }
+
+        /* --- Navegação --- */
+        .nav-menu {
+            position: fixed;
+            top: 0; left: -100%;
+            width: 250px;
+            height: 100%;
+            background-color: var(--navy-blue);
+            padding-top: 80px;
+            transition: left 0.3s ease-in-out;
+            z-index: 998;
+        }
+        .nav-menu.active { left: 0; }
+        .nav-menu ul { list-style: none; padding: 20px; }
+        .nav-menu ul li {
+            padding: 0; margin-bottom: 15px;
+            background: none;
+        }
+        .nav-menu ul li a {
+            color: var(--light-blue); text-decoration: none; font-size: 1.1em;
+            transition: color 0.3s, padding-left 0.3s;
+        }
+        .nav-menu ul li a.active, .nav-menu ul li a:hover {
+            color: var(--neon-blue);
+            font-weight: bold;
+            padding-left: 10px;
+        }
+        .nav-toggle {
+            position: fixed;
+            top: 20px; right: 20px;
+            z-index: 999;
+            background: var(--navy-blue);
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            width: 40px; height: 40px;
+            border-radius: 5px;
+            display: flex; flex-direction: column; justify-content: space-around;
+            align-items: center; padding: 8px; cursor: pointer;
+        }
+        .nav-toggle .bar {
+            width: 100%; height: 2px;
+            background: var(--neon-blue);
+            transition: all 0.3s;
+        }
+        .nav-toggle.active .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .nav-toggle.active .bar:nth-child(2) { opacity: 0; }
+        .nav-toggle.active .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+
+        footer {
+            text-align: center; padding: 40px 20px; margin-top: 50px;
+            background-color: var(--navy-blue); color: var(--light-blue);
+            border-top: 5px solid var(--neon-blue);
+        }
+        footer a { color: var(--neon-blue); text-decoration: none; transition: text-shadow 0.3s ease; }
+        footer a:hover { text-shadow: 0 0 10px var(--neon-blue); }
+
+        /* --- Animações --- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Media Queries (Desktop First) --- */
+        @media (min-width: 768px) {
+            .header h1 { font-size: 3.5em; }
+            .header p { font-size: 1.3em; }
+            h2 { font-size: 2.5em; }
+            .project-meta { grid-template-columns: repeat(4, 1fr); max-width: 80%; }
+            .grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+        }
+
+        @media (min-width: 1024px) {
+            .nav-toggle { display: none; }
+            .nav-menu {
+                left: 0;
+                width: 280px;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                flex-shrink: 0;
+            }
+            .main-container {
+                flex-direction: row;
+            }
+            .content-wrapper {
+                flex-grow: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <button class="nav-toggle" id="nav-toggle">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </button>
+    
+    <div class="main-container">
+        <nav class="nav-menu" id="nav-menu">
+            <ul>
+                <li><a href="#resumo" class="nav-link">1. Resumo</a></li>
+                <li><a href="#objetivos" class="nav-link">2. Objetivos</a></li>
+                <li><a href="#problemas" class="nav-link">3. Problemas</a></li>
+                <li><a href="#solucao" class="nav-link">4. Solução</a></li>
+                <li><a href="#fases" class="nav-link">5. Fases</a></li>
+                <li><a href="#deliverables" class="nav-link">6. Entregáveis</a></li>
+                <li><a href="#recursos" class="nav-link">7. Recursos</a></li>
+                <li><a href="#investimento" class="nav-link">8. Investimento</a></li>
+                <li><a href="#cronograma" class="nav-link">9. Cronograma</a></li>
+                <li><a href="#sucesso" class="nav-link">10. Sucesso</a></li>
+                <li><a href="#riscos" class="nav-link">11. Riscos</a></li>
+            </ul>
+        </nav>
+
+        <div class="content-wrapper">
+            <header class="header">
+                <div id="particles-js"></div>
+                <div class="header-content">
+                    <h1>Escopo do Projeto</h1>
+                    <p>Sistema de IA para Automação Comercial - King Mídia/Sublimdia</p>
+                </div>
+            </header>
+        
+            <div class="container">
+                <div class="project-meta">
+                    <div class="meta-item"><strong>CLIENTE</strong><span>Yuri Guedes</span></div>
+                    <div class="meta-item"><strong>FORNECEDOR</strong><span>BF Labs Tecnologia</span></div>
+                    <div class="meta-item"><strong>DATA</strong><span>30/05/2025</span></div>
+                    <div class="meta-item"><strong>DURAÇÃO</strong><span>135 dias</span></div>
+                </div>
+
+                <section class="section" id="resumo">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                        1. Resumo Executivo
+                    </h2>
+                    <p>Implementação gradual de um ecossistema de agentes de IA para automatizar e otimizar o processo comercial da Sublimdia e King Mídia, focando inicialmente na reativação da base de clientes e tratamento de novos leads, com priorização na Sublimdia devido à maior demanda.</p>
+                </section>
+
+                <section class="section" id="objetivos">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                        2. Objetivos do Projeto
+                    </h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3 class="card-title">Objetivo Principal</h3>
+                            <ul>
+                                <li>Automatizar o atendimento e follow-up de leads através de agentes de IA.</li>
+                                <li>Reduzir a perda de oportunidades comerciais causadas por falhas humanas.</li>
+                                <li>Aumentar a consistência e eficiência do processo comercial.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Objetivos Específicos</h3>
+                            <ul>
+                                <li>Reativar base de clientes existente (60% do faturamento).</li>
+                                <li>Melhorar cadência e follow-up de novos leads.</li>
+                                <li>Implementar monitoramento inteligente do pipeline comercial.</li>
+                                <li>Integrar sistema com plataforma Simplifica existente.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="section" id="problemas">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        3. Problemas Identificados
+                    </h2>
+                    <div class="grid">
+                        <div class="card">
+                           <h3 class="card-title">Dificuldades Atuais</h3>
+                            <ul>
+                                <li><strong>Falta de consistência:</strong> Falhas humanas no acompanhamento de leads.</li>
+                                <li><strong>Cadência irregular:</strong> Ausência de follow-ups sistemáticos.</li>
+                                <li><strong>Oportunidades perdidas:</strong> Abandono de conversas após envio de vídeos/orçamentos.</li>
+                                <li><strong>Sobrecarga operacional:</strong> Múltiplas negociações simultâneas impactando qualidade.</li>
+                                <li><strong>Falta de repertório:</strong> Operadores sem background suficiente para qualificação.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                           <h3 class="card-title">Impactos Mensurados</h3>
+                            <ul>
+                                <li>Perda de leads durante cadência pré-orçamento.</li>
+                                <li>Base de clientes não trabalhada adequadamente para recompra.</li>
+                                <li>Inconsistência no processo comercial entre diferentes operadores.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section section-dark" id="solucao">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        4. Solução Proposta
+                    </h2>
+                    <h3>Arquitetura do Sistema: Ecossistema de Agentes Especializados</h3>
+                    <div class="grid">
+                        <div class="card"><h3 class="card-title">Agente Qualificador</h3><p>Identifica as necessidades do cliente e qualifica os leads.</p></div>
+                        <div class="card"><h3 class="card-title">Agente Cadenciador</h3><p>Mantém um follow-up consistente e configurável.</p></div>
+                        <div class="card"><h3 class="card-title">Capitão (Copiloto)</h3><p>Assistente preditivo para apoio ao time comercial.</p></div>
+                        <div class="card"><h3 class="card-title">Agente Monitor</h3><p>Identifica oportunidades perdidas e leads pendentes.</p></div>
+                    </div>
+                    <h3 style="margin-top: 40px;">Funcionalidades Principais</h3>
+                    <ul>
+                        <li>Qualificação automática de leads via WhatsApp.</li>
+                        <li>Cadência configurável (até 5 dias, 4 follow-ups/dia).</li>
+                        <li>Análise qualitativa (sentimento/intenção) e quantitativa de leads.</li>
+                        <li>Integração com sistema Simplifica.</li>
+                        <li>Checkout automatizado para produtos simples.</li>
+                        <li>Leitura de imagens para humanização do contato.</li>
+                        <li>Business Intelligence integrado.</li>
+                    </ul>
+                </section>
+
+                <section class="section section-dark" id="fases">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
+                        5. Fases de Implementação
+                    </h2>
+                    <div class="timeline">
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Fase 1: Setup e Configuração</div><span class="timeline-duration">30 dias</span><p>Mapeamento de processos, documentação, configuração de infraestrutura, integração inicial com Simplifica e testes internos.</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Fase 2: Produto Piloto - Wind Banner</div><span class="timeline-duration">15 dias</span><p>Implementação do agente para o produto Wind Banner, com checkout automatizado e testes em ambiente real com volume controlado.</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Fase 3: Expansão Gradual</div><span class="timeline-duration">60 dias</span><p>Inclusão dos demais produtos, implementação do agente de reativação da base, treinamento da equipe e otimização contínua.</p></div></div>
+                        <div class="timeline-item"><div class="timeline-content"><div class="timeline-title">Fase 4: Capitão e BI</div><span class="timeline-duration">30 dias</span><p>Ativação do assistente preditivo (Capitão), dashboards de Business Intelligence, relatórios de performance e automação completa do pipeline.</p></div></div>
+                    </div>
+                </section>
+
+                <section class="section" id="deliverables">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        6. Deliverables (Entregáveis)
+                    </h2>
+                    <div class="grid">
+                        <div class="card"><h3 class="card-title">Tecnológicos</h3><ul><li>Sistema de agentes de IA configurado</li><li>Integração completa com Simplifica</li><li>Dashboard de monitoramento e BI</li><li>API para consulta de dados</li><li>Infraestrutura própria do cliente</li></ul></div>
+                        <div class="card"><h3 class="card-title">Processuais</h3><ul><li>Documentação completa dos processos</li><li>Manual de operação do sistema</li><li>Treinamento da equipe comercial</li><li>Frameworks de cadência personalizados</li></ul></div>
+                        <div class="card"><h3 class="card-title">Comerciais</h3><ul><li>Checkout automatizado para Wind Banner</li><li>Sistema de reativação da base</li><li>Análise preditiva de oportunidades</li><li>Relatórios de performance comercial</li></ul></div>
+                    </div>
+                </section>
+                
+                <section class="section" id="recursos">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        7. Recursos e Responsabilidades
+                    </h2>
+                    <div class="grid">
+                        <div class="card"><h3 class="card-title">BF Labs Tecnologia</h3><ul><li>Desenvolvimento e configuração dos agentes</li><li>Implementação da infraestrutura</li><li>Integração com sistemas existentes</li><li>Suporte técnico e manutenção</li><li>Treinamento da equipe</li></ul></div>
+                        <div class="card"><h3 class="card-title">King Mídia/Sublimdia</h3><ul><li>Fornecimento de documentação e processos</li><li>Disponibilização da equipe para treinamento</li><li>Testes e validação das funcionalidades</li><li>Feedback contínuo para otimizações</li></ul></div>
+                    </div>
+                     <h3 style="margin-top: 40px;">Equipe Envolvida</h3>
+                     <ul>
+                         <li><strong>Luara:</strong> Responsável pela carteira de clientes (LTV)</li>
+                         <li><strong>Maila:</strong> Responsável por novos leads (aquisição)</li>
+                         <li><strong>Yuri Guedes:</strong> Gestão geral e aprovações</li>
+                     </ul>
+                </section>
+                
+                <section class="section section-dark" id="investimento">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        8. Investimento e Condições
+                    </h2>
+                     <div class="grid">
+                         <div class="card"><h3 class="card-title">Valores Acordados</h3><ul><li><strong>Setup inicial:</strong> Entrada R$2500 e R$2500 em permutas de produtos da sublimidia.</li><li><strong>Manutenção mensal:</strong> R$ 700 (servidor + APIs), cobrada 30 dias após aprovação total.</li></ul></div>
+                         <div class="card"><h3 class="card-title">Infraestrutura Incluída</h3><ul><li>Servidor dedicado (propriedade do cliente)</li><li>APIs necessárias (GPT, integrações)</li><li>Plataforma de gestão dos agentes</li><li>Monitoramento 24/7, Backup e segurança</li></ul></div>
+                     </div>
+                </section>
+
+                <section class="section section-dark" id="cronograma">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        9. Cronograma Geral
+                    </h2>
+                     <div class="table-container">
+                        <table>
+                            <thead><tr><th>Fase</th><th>Duração</th><th>Marco Principal</th></tr></thead>
+                            <tbody>
+                                <tr><td>Fase 1: Setup e Configuração</td><td>30 dias</td><td>Sistema configurado e testado internamente</td></tr>
+                                <tr><td>Fase 2: Produto Piloto</td><td>15 dias</td><td>Wind Banner automatizado e funcionando</td></tr>
+                                <tr><td>Fase 3: Expansão Gradual</td><td>60 dias</td><td>Todos os produtos integrados</td></tr>
+                                <tr><td>Fase 4: Capitão e BI</td><td>30 dias</td><td>BI e Capitão operacionais</td></tr>
+                                <tr><td><strong>Total</strong></td><td><strong>135 dias</strong></td><td><strong>Sistema completo implementado</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <section class="section" id="sucesso">
+                     <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        10. Critérios de Sucesso
+                     </h2>
+                     <div class="grid">
+                         <div class="card metric-card">
+                             <h3 class="card-title">Métricas Quantitativas</h3>
+                             <p><span class="counter" data-target="80">0</span>% Redução na perda de leads</p>
+                             <p><span class="counter" data-target="30">0</span>% Aumento na reativação</p>
+                             <p><span class="counter" data-target="2">0</span>min Tempo de resposta</p>
+                             <p><span class="counter" data-target="85">0</span>% Taxa de qualificação</p>
+                         </div>
+                         <div class="card">
+                             <h3 class="card-title">Métricas Qualitativas</h3>
+                             <ul>
+                                 <li>Melhoria na consistência do atendimento.</li>
+                                 <li>Redução da sobrecarga da equipe comercial.</li>
+                                 <li>Aumento da satisfação dos clientes.</li>
+                                 <li>Maior controle e visibilidade do pipeline.</li>
+                             </ul>
+                         </div>
+                     </div>
+                </section>
+
+                <section class="section" id="riscos">
+                    <h2>
+                        <svg class="section-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        11. Riscos e Mitigações
+                    </h2>
+                    <div class="grid">
+                        <div class="card"><h3 class="card-title">Riscos Identificados</h3><ul><li><strong>Resistência da equipe à IA:</strong> Mitigado com treinamento e demonstração de resultados.</li><li><strong>Complexidade de integração:</strong> Mitigado com implementação gradual e testes extensivos.</li><li><strong>Necessidade de ajustes contínuos:</strong> Mitigado com processo iterativo e feedback constante.</li></ul></div>
+                        <div class="card"><h3 class="card-title">Plano de Contingência</h3><ul><li>Suporte técnico dedicado durante implementação.</li><li>Possibilidade de rollback para processo manual.</li><li>Ajustes de configuração em tempo real.</li></ul></div>
+                    </div>
+                </section>
+            </div>
+            
+            <footer>
+                <p>Contato do projeto: <a href="mailto:tecnologia@bflabs.com.br">tecnologia@bflabs.com.br</a></p>
+                <p>&copy; 2025 BF Labs Tecnologia. Todos os direitos reservados.</p>
+            </footer>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Configuração do Particles.js para o cabeçalho
+        if (document.getElementById('particles-js')) {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+                    "color": { "value": "#64FFDA" },
+                    "shape": { "type": "circle" },
+                    "opacity": { "value": 0.5, "random": false, "anim": { "enable": false } },
+                    "size": { "value": 3, "random": true, "anim": { "enable": false } },
+                    "line_linked": { "enable": true, "distance": 150, "color": "#A8B2D1", "opacity": 0.4, "width": 1 },
+                    "move": { "enable": true, "speed": 4, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                    "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+                },
+                "retina_detect": true
+            });
+        }
+        
+        // --- Lógica do Menu de Navegação ---
+        const navToggle = document.getElementById('nav-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                navToggle.classList.toggle('active');
+            });
+        }
+        
+        // Fecha o menu ao clicar em um link (para mobile)
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    navMenu.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+        });
+
+        // --- Animações de Scroll e Highlight da Navegação ---
+        const sections = document.querySelectorAll('section[id]');
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => sectionObserver.observe(section));
+
+        // Highlight do link ativo no menu
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { rootMargin: '-30% 0px -70% 0px' });
+
+        sections.forEach(section => navObserver.observe(section));
+
+
+        // --- Animação dos Contadores ---
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const updateCount = () => {
+                    const inc = Math.max(target / 100, 1);
+                    if (count < target) {
+                        count = Math.ceil(count + inc);
+                        if (count > target) count = target;
+                        counter.innerText = count;
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+        const successSection = document.getElementById('sucesso');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        if (successSection) counterObserver.observe(successSection);
+    });
+    </script>
+</body>
+</html>
+
+
